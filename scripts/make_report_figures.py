@@ -78,18 +78,26 @@ def fig_sizes() -> Path:
     return path
 
 
+def payload_ms(scheme: str, mean_ms: float, readings: int = 50) -> float:
+    """Cost to encrypt a ``readings``-value report: Paillier is one value per
+    ciphertext (so ``readings`` encryptions); BFV/CKKS pack the report into one."""
+
+    return mean_ms * readings if scheme == "Paillier" else mean_ms
+
+
 def fig_headroom(df: pd.DataFrame, calls_per_day: int = 96, budget_pct: float = 1.0) -> Path:
     enc = df[df.operation == "encrypt"].copy()
-    enc["headroom"] = [budget.tolerable_slowdown(m, calls_per_day, budget_pct) for m in enc["mean_ms"]]
+    enc["headroom"] = [budget.tolerable_slowdown(payload_ms(s, m), calls_per_day, budget_pct)
+                       for s, m in zip(enc["scheme"], enc["mean_ms"])]
     enc["label"] = enc["scheme"] + " " + enc["mode"].str.replace("balanced-", "").str.replace("high-depth-", "")
     fig, ax = plt.subplots(figsize=(9, 4.2))
     ax.barh(enc["label"], enc["headroom"], color=[COLORS[s] for s in enc["scheme"]])
     ax.set_xscale("log")
     ax.axvline(1, color="#333", lw=1)
     ax.axvline(5, color="#b30000", ls="--", lw=1)
-    ax.text(5.2, -0.45, "assumed Pi/meter slowdown 5x\n(illustrative, NOT measured)", fontsize=8, color="#b30000", va="bottom")
-    ax.set_xlabel(f"Tolerable CPU slowdown before exceeding {budget_pct:g}% duty ({calls_per_day} encrypts/day)")
-    ax.set_title("Edge headroom from measured workstation latency", loc="left", fontsize=11)
+    ax.text(5.6, 0.5, "illustrative 5x slowdown\n(assumed, NOT measured)", fontsize=8, color="#b30000", va="center")
+    ax.set_xlabel(f"Tolerable CPU slowdown before exceeding {budget_pct:g}% duty\n({calls_per_day} reports/day, 50 readings per report)")
+    ax.set_title("Edge headroom from measured workstation latency (like-for-like 50-reading report)", loc="left", fontsize=11, pad=10)
     ax.invert_yaxis()
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
@@ -137,7 +145,10 @@ def fig_sim_cpu(sim: pd.DataFrame) -> Path | None:
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.invert_xaxis()
+    from matplotlib.ticker import NullFormatter
+
     ax.set_xticks([100, 50, 25], ["100%", "50%", "25%"])
+    ax.xaxis.set_minor_formatter(NullFormatter())
     ax.set_xlabel("CPU quota (% of one core)  - slower to the right")
     ax.set_ylabel("Mean encrypt latency (ms)")
     ax.set_title("SIMULATED edge: latency vs CPU quota (x86 host, not Pi hardware)", loc="left", fontsize=11)

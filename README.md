@@ -717,4 +717,5 @@ Research and Creative Activities under SURF Grant #12 for the SURF 2026 program.
 - Pipeline, safeguards and test protocol: `docs/PI_DEPLOYMENT.md`.
 - Status: tooling complete and validated off-device; hardware measurements pending.
 - Semester report and Spring 2027 plan: `docs/FINAL_REPORT.md`.
-- Tests: `python -m pytest` (42 tests).
+- Simulated edge study (resource-capped x86, NOT hardware): `benchmarks/results/simulated_pi/`.
+- Tests: `python -m pytest` (85 tests, 70% line coverage).

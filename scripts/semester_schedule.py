@@ -91,13 +91,13 @@ def make_gantt(path: Path) -> Path:
     for row, (name, first, last, color) in enumerate(TRACKS):
         ax.barh(row, last - first + 1, left=first - 1, color=color, height=0.62)
     ax.axvspan(BREAK_WEEK - 1, BREAK_WEEK, color="#bbbbbb", alpha=0.35, lw=0)
-    ax.text(BREAK_WEEK - 0.5, -0.9, "break", ha="center", va="center", fontsize=8, color="#555")
+    ax.text(BREAK_WEEK - 0.5, len(TRACKS) - 0.35, "spring break", ha="center", va="center", fontsize=8, color="#555")
     ax.set_yticks(range(len(TRACKS)), [t[0] for t in TRACKS])
-    ax.invert_yaxis()
     ax.set_xlim(0, TOTAL_WEEKS)
+    ax.set_ylim(len(TRACKS) - 0.1, -0.6)
     ax.set_xticks([w - 0.5 for w in range(1, TOTAL_WEEKS + 1)],
                   [f"W{w}\n{week_start(w):%b %d}" for w in range(1, TOTAL_WEEKS + 1)], fontsize=7)
-    ax.set_title("Spring 2027 research schedule (dates assumed; confirm academic calendar)", fontsize=11, loc="left")
+    ax.set_title("Spring 2027 research schedule (dates assumed; confirm academic calendar)", fontsize=11, loc="left", pad=10)
     ax.grid(axis="x", alpha=0.25)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)

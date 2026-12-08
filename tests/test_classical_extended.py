@@ -1,5 +1,4 @@
 import pytest
-from dataclasses import replace
 
 from src.classical import aes_baseline as aes
 from src.classical import rsa_baseline as rsa
@@ -7,9 +6,8 @@ from src.classical import rsa_baseline as rsa
 
 def test_gcm_nonces_are_unique():
     key = aes.generate_aes_key(128)
-    nonces = {aes.encrypt_aes(key, b"x", "GCM").nonce if hasattr(aes.encrypt_aes(key, b"x", "GCM"), "nonce")
-              else aes.encrypt_aes(key, b"x", "GCM").iv for _ in range(50)}
-    assert len(nonces) == 50
+    nonces = {aes.encrypt_aes(key, b"x", "GCM").nonce_or_iv for _ in range(200)}
+    assert len(nonces) == 200
 
 
 def test_wrong_key_fails_gcm():

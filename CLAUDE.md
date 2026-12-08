@@ -79,6 +79,9 @@ Current Phase 1 research scope:
     `benchmarks/results/pi/` must only ever hold real hardware runs (dry runs go
     to the gitignored `pi_dryrun/`). See `docs/PI_DEPLOYMENT.md`.
 - `tests/` (run `python -m pytest`; `-m "not slow"` skips quantum simulation)
+- `scripts/run_simulated_pi.py`, `src/edge/budget.py`
+  - simulated edge envelopes and edge-feasibility arithmetic; results live in
+    `benchmarks/results/simulated_pi/` and must never be described as Pi hardware
 - `docs/FINAL_REPORT.md`
   - semester report, limitations, and the Spring 2027 plan
 - `scripts/run_he_baseline_comparison.py`

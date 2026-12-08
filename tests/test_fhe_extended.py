@@ -78,10 +78,21 @@ def test_bfv_large_modulus_supports_batching():
     assert (bfv.LARGE_BFV_PLAIN_MODULUS - 1) % (2 * 16384) == 0
 
 
-def test_bfv_rejects_more_values_than_slots():
+def test_bfv_oversized_vector_is_split_not_rejected():
+    """TenSEAL accepts more values than slots (4096) by using extra ciphertexts.
+
+    The payload still round-trips, but it no longer fits one ciphertext, so
+    ciphertext bytes grow and some operations are disabled. Edge sizing must
+    keep readings per payload <= poly_modulus_degree.
+    """
+
     ctx = bfv.create_bfv_context(4096)
-    with pytest.raises(Exception):
-        bfv.encrypt_integers(ctx, list(range(4097)))
+    values = list(range(4097))
+    vec = bfv.encrypt_integers(ctx, values)
+    assert vec.size() == 4097
+    assert bfv.decrypt_integers(vec) == values
+    one = len(bfv.encrypt_integers(ctx, values[:4096]).serialize())
+    assert len(vec.serialize()) > 1.5 * one
 
 
 def test_bfv_one_multiplication_then_add_is_exact():

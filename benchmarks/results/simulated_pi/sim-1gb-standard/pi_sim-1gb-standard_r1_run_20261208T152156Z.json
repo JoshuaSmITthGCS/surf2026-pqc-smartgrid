@@ -1,0 +1,100 @@
+{
+  "created_utc": "20261208T152156Z",
+  "profile": "standard",
+  "label": "sim-1gb-standard_r1",
+  "config": {
+    "trials": 30,
+    "keygen_trials": 3,
+    "aes_payloads": [
+      64,
+      512,
+      1024,
+      65536
+    ],
+    "paillier_keys": [
+      2048
+    ],
+    "bfv_degrees": [
+      4096,
+      8192
+    ],
+    "ckks": "small"
+  },
+  "readings": 50,
+  "device": {
+    "is_raspberry_pi": false,
+    "model": null,
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu_freq_mhz": null,
+    "governor": null,
+    "cpu_temp_c": null,
+    "throttled_raw": null,
+    "throttle_flags": []
+  },
+  "device_label": "SIMULATED edge (sim-1gb-standard): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",
+  "python_implementation": "CPython",
+  "stages": [
+    {
+      "stage": "AES-GCM/CBC (context only)",
+      "seconds": 0.31,
+      "peak_rss_mb": 100.3,
+      "temp_before_c": null,
+      "temp_after_c": null,
+      "freq_after_mhz": null,
+      "throttle_flags": [],
+      "tainted": false,
+      "correctness": {
+        "aes_gcm_roundtrip": true
+      }
+    },
+    {
+      "stage": "Paillier PHE baseline",
+      "seconds": 11.25,
+      "peak_rss_mb": 100.3,
+      "temp_before_c": null,
+      "temp_after_c": null,
+      "freq_after_mhz": null,
+      "throttle_flags": [],
+      "tainted": false,
+      "correctness": {
+        "paillier_sum_exact": true,
+        "readings": 50,
+        "total_wh": 274906
+      }
+    },
+    {
+      "stage": "BFV (RLWE, exact)",
+      "seconds": 2.12,
+      "peak_rss_mb": 329.2,
+      "temp_before_c": null,
+      "temp_after_c": null,
+      "freq_after_mhz": null,
+      "throttle_flags": [],
+      "tainted": false,
+      "correctness": {
+        "bfv_sum_exact_mod_t": true,
+        "wrapped_mod_t": false,
+        "bfv_large_t_sum_exact": true
+      }
+    },
+    {
+      "stage": "CKKS (RLWE, approximate)",
+      "seconds": 1.07,
+      "peak_rss_mb": 438.7,
+      "temp_before_c": null,
+      "temp_after_c": null,
+      "freq_after_mhz": null,
+      "throttle_flags": [],
+      "tainted": false,
+      "correctness": {
+        "ckks_abs_error": 7.371938242073384e-07,
+        "ckks_within_1e-3": true
+      }
+    }
+  ],
+  "records_exported": 49,
+  "failed_checks": [],
+  "tainted": false,
+  "is_hardware_result": false
+}

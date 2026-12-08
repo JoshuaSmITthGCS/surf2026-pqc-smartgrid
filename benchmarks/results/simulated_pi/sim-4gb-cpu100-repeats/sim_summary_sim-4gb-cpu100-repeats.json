@@ -1,0 +1,71 @@
+[
+  {
+    "name": "sim-4gb-cpu100-repeats",
+    "repeat": 1,
+    "profile": "standard",
+    "mem_gb": 4.0,
+    "cpu_share_pct": 100,
+    "enforcement": "cgroup-v1",
+    "started_utc": "20261208T152033Z",
+    "returncode": 0,
+    "seconds": 13.5,
+    "oom_killed": false,
+    "stderr_tail": "",
+    "is_hardware_result": false,
+    "peak_cgroup_mem_mb": 407.5,
+    "mem_failcnt": 0,
+    "cpu_throttled_periods": {
+      "nr_periods": "135",
+      "nr_throttled": "0",
+      "throttled_time": "0",
+      "nr_bursts": "0",
+      "burst_time": "0"
+    }
+  },
+  {
+    "name": "sim-4gb-cpu100-repeats",
+    "repeat": 2,
+    "profile": "standard",
+    "mem_gb": 4.0,
+    "cpu_share_pct": 100,
+    "enforcement": "cgroup-v1",
+    "started_utc": "20261208T152046Z",
+    "returncode": 0,
+    "seconds": 15.6,
+    "oom_killed": false,
+    "stderr_tail": "",
+    "is_hardware_result": false,
+    "peak_cgroup_mem_mb": 407.6,
+    "mem_failcnt": 0,
+    "cpu_throttled_periods": {
+      "nr_periods": "292",
+      "nr_throttled": "0",
+      "throttled_time": "0",
+      "nr_bursts": "0",
+      "burst_time": "0"
+    }
+  },
+  {
+    "name": "sim-4gb-cpu100-repeats",
+    "repeat": 3,
+    "profile": "standard",
+    "mem_gb": 4.0,
+    "cpu_share_pct": 100,
+    "enforcement": "cgroup-v1",
+    "started_utc": "20261208T152102Z",
+    "returncode": 0,
+    "seconds": 15.6,
+    "oom_killed": false,
+    "stderr_tail": "",
+    "is_hardware_result": false,
+    "peak_cgroup_mem_mb": 407.8,
+    "mem_failcnt": 0,
+    "cpu_throttled_periods": {
+      "nr_periods": "448",
+      "nr_throttled": "0",
+      "throttled_time": "0",
+      "nr_bursts": "0",
+      "burst_time": "0"
+    }
+  }
+]

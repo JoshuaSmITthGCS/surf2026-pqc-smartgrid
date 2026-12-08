@@ -4,6 +4,8 @@
 meter-class hardware, using the same code, payloads and CSV schema as the
 workstation results, so the two device classes can be compared directly.
 
+**Simulated study:** a resource-capped x86 run (`scripts/run_simulated_pi.py`) is reported in `docs/FINAL_REPORT.md` Section 5.5. It is not Pi data.
+
 **Status (2026-12-08):** tooling, safeguards and tests are complete and
 validated on an x86 Linux container. **No measurements from physical
 Raspberry Pi hardware exist in this repository yet.** `benchmarks/results/pi/`

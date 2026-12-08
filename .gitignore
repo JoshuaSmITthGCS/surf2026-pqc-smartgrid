@@ -29,3 +29,5 @@ archive*/
 data/smart-meters-in-london/
 **/halfhourly_dataset/
 **/daily_dataset/
+.coverage
+htmlcov/

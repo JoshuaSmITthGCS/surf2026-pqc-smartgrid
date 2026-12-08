@@ -1,0 +1,13 @@
+scheme,mode,key_size,payload_bytes,device,operation,mean_ms,median_ms,std_ms,p95_ms,timestamp
+BFV,poly-4096,4096,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",encrypt,1.277136,1.267283,0.165237,1.539096,2026-12-08T15:15:46+00:00
+BFV,poly-4096,4096,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",decrypt,0.39933,0.392703,0.073585,0.551049,2026-12-08T15:15:46+00:00
+BFV,poly-4096,4096,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",add,0.026976,0.025032,0.00787,0.034833,2026-12-08T15:15:46+00:00
+BFV,poly-4096,4096,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",multiply,4.084494,4.067994,0.329344,4.476859,2026-12-08T15:15:46+00:00
+BFV,poly-8192,8192,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",encrypt,3.701142,3.669179,0.40313,4.366115,2026-12-08T15:15:47+00:00
+BFV,poly-8192,8192,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",decrypt,1.514316,1.499484,0.115145,1.699031,2026-12-08T15:15:47+00:00
+BFV,poly-8192,8192,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",add,0.119134,0.110963,0.02523,0.174295,2026-12-08T15:15:47+00:00
+BFV,poly-8192,8192,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",multiply,17.024498,16.875138,3.002845,22.573571,2026-12-08T15:15:49+00:00
+BFV,poly-16384,16384,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",encrypt,12.244857,11.853756,1.887005,14.472196,2026-12-08T15:15:53+00:00
+BFV,poly-16384,16384,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",decrypt,5.166332,4.507186,1.258864,7.813425,2026-12-08T15:15:54+00:00
+BFV,poly-16384,16384,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",add,0.816036,0.777878,0.145751,1.004798,2026-12-08T15:15:54+00:00
+BFV,poly-16384,16384,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",multiply,93.290711,86.575634,18.715548,128.818798,2026-12-08T15:16:03+00:00

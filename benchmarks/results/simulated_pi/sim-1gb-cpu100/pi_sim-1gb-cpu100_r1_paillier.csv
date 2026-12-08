@@ -1,0 +1,11 @@
+scheme,mode,key_size,payload_bytes,device,operation,mean_ms,median_ms,std_ms,p95_ms,timestamp
+Paillier,PHE-2048,2048,8,"SIMULATED edge (sim-1gb-cpu100): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",keygen,688.092023,704.710466,506.592933,1199.739834,2026-12-08T15:13:24+00:00
+Paillier,PHE-2048,2048,8,"SIMULATED edge (sim-1gb-cpu100): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",encrypt,82.311572,82.930616,4.790432,89.866472,2026-12-08T15:13:33+00:00
+Paillier,PHE-2048,2048,8,"SIMULATED edge (sim-1gb-cpu100): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",decrypt,23.599814,23.589242,0.097132,23.765544,2026-12-08T15:13:35+00:00
+Paillier,PHE-2048,2048,8,"SIMULATED edge (sim-1gb-cpu100): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",add,0.041689,0.039778,0.007029,0.061436,2026-12-08T15:13:35+00:00
+Paillier,PHE-2048,2048,8,"SIMULATED edge (sim-1gb-cpu100): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",mul_plain,0.080522,0.076234,0.013025,0.103717,2026-12-08T15:13:35+00:00
+Paillier,PHE-3072,3072,8,"SIMULATED edge (sim-1gb-cpu100): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",keygen,3155.649049,2013.148984,2864.328909,7031.211888,2026-12-08T15:13:51+00:00
+Paillier,PHE-3072,3072,8,"SIMULATED edge (sim-1gb-cpu100): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",encrypt,248.901221,248.926993,13.589099,270.724399,2026-12-08T15:14:22+00:00
+Paillier,PHE-3072,3072,8,"SIMULATED edge (sim-1gb-cpu100): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",decrypt,68.489829,68.595167,4.488024,74.624183,2026-12-08T15:14:29+00:00
+Paillier,PHE-3072,3072,8,"SIMULATED edge (sim-1gb-cpu100): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",add,0.080242,0.076726,0.011384,0.114169,2026-12-08T15:14:29+00:00
+Paillier,PHE-3072,3072,8,"SIMULATED edge (sim-1gb-cpu100): x86_64 host, 1 core @ 100% quota, 1 GB cap, cgroup-v1 [not Raspberry Pi hardware]",mul_plain,0.154574,0.14807,0.016359,0.191325,2026-12-08T15:14:29+00:00

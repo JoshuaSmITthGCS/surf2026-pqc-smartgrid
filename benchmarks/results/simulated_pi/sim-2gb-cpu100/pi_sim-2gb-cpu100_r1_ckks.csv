@@ -1,0 +1,9 @@
+scheme,mode,key_size,payload_bytes,device,operation,mean_ms,median_ms,std_ms,p95_ms,timestamp
+CKKS,balanced-8192,8192,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",encrypt,4.224416,3.887454,0.770906,5.97808,2026-12-08T15:16:05+00:00
+CKKS,balanced-8192,8192,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",decrypt,1.63684,1.61679,0.213985,2.009949,2026-12-08T15:16:05+00:00
+CKKS,balanced-8192,8192,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",add,0.046882,0.043511,0.01636,0.073356,2026-12-08T15:16:05+00:00
+CKKS,balanced-8192,8192,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",multiply,4.504982,4.127051,1.187215,7.040943,2026-12-08T15:16:05+00:00
+CKKS,high-depth-16384,16384,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",encrypt,10.474807,9.843249,1.613628,14.53428,2026-12-08T15:16:07+00:00
+CKKS,high-depth-16384,16384,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",decrypt,2.766591,2.649752,0.302932,3.29597,2026-12-08T15:16:07+00:00
+CKKS,high-depth-16384,16384,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",add,0.300504,0.291214,0.056766,0.379648,2026-12-08T15:16:07+00:00
+CKKS,high-depth-16384,16384,400,"SIMULATED edge (sim-2gb-cpu100): x86_64 host, 1 core @ 100% quota, 2 GB cap, cgroup-v1 [not Raspberry Pi hardware]",multiply,13.884858,15.021176,3.062055,18.306932,2026-12-08T15:16:09+00:00

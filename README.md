@@ -711,3 +711,10 @@ natural additions would be:
 
 This research was supported by the College of Charleston Office of Undergraduate
 Research and Creative Activities under SURF Grant #12 for the SURF 2026 program.
+
+## Raspberry Pi edge benchmarking and tests
+
+- Pipeline, safeguards and test protocol: `docs/PI_DEPLOYMENT.md`.
+- Status: tooling complete and validated off-device; hardware measurements pending.
+- Semester report and Spring 2027 plan: `docs/FINAL_REPORT.md`.
+- Tests: `python -m pytest` (42 tests).

@@ -17,6 +17,10 @@ dist/
 !benchmarks/results/workstation/.gitkeep
 !benchmarks/results/workstation/he_comparison_*.csv
 !benchmarks/results/pi/.gitkeep
+!benchmarks/results/pi/pi_*.csv
+!benchmarks/results/pi/pi_vs_workstation.*
+# Dry runs on non-Pi machines must never be mistaken for hardware data.
+benchmarks/results/pi_dryrun/
 
 # Local Kaggle datasets (e.g. Smart Meters in London). Keep the raw multi-
 # hundred-MB data out of git; download locally with kagglehub and point the

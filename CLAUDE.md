@@ -73,6 +73,14 @@ Current Phase 1 research scope:
   - dataset-aware AES and RSA validation notebook
 - `scripts/week1_smoke_test.py`
   - import, dataset, and quick RSA-2048 benchmark smoke test
+- `src/edge/pi_profile.py`, `scripts/run_pi_benchmarks.py`,
+  `scripts/compare_pi_vs_workstation.py`, `scripts/pi_setup.sh`
+  - Raspberry Pi edge pipeline. No physical-Pi results are checked in yet;
+    `benchmarks/results/pi/` must only ever hold real hardware runs (dry runs go
+    to the gitignored `pi_dryrun/`). See `docs/PI_DEPLOYMENT.md`.
+- `tests/` (run `python -m pytest`; `-m "not slow"` skips quantum simulation)
+- `docs/FINAL_REPORT.md`
+  - semester report, limitations, and the Spring 2027 plan
 - `scripts/run_he_baseline_comparison.py`
   - one-command Phase 1 runner: always benchmarks the Paillier baseline, adds
     BFV and CKKS automatically when TenSEAL is installed
@@ -165,6 +173,12 @@ dataset via kagglehub, then run the comparison):
 ```bash
 python scripts/setup_and_run.py --quick
 python scripts/setup_and_run.py --install --meters 50 --blocks 0,1
+```
+
+Run the test suite:
+
+```bash
+python -m pytest
 ```
 
 Run quantum demos:

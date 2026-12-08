@@ -169,7 +169,11 @@ def run_bfv(runner, cfg, ints, export):
         sample_values=tuple(ints),
         export_path=export("bfv"),
     )
-    return records, {"bfv_sum_exact_mod_t": ok, "wrapped_mod_t": sum(ints) >= b.DEFAULT_BFV_PLAIN_MODULUS}
+    large = b.encrypted_sum_demo(ints, poly_modulus_degree=8192,
+                                 plain_modulus=b.LARGE_BFV_PLAIN_MODULUS)
+    return records, {"bfv_sum_exact_mod_t": ok,
+                     "wrapped_mod_t": sum(ints) >= b.DEFAULT_BFV_PLAIN_MODULUS,
+                     "bfv_large_t_sum_exact": large["decrypted_total"] == sum(ints)}
 
 
 def run_ckks(runner, cfg, floats, export):
@@ -200,6 +204,8 @@ def main() -> int:
     parser.add_argument("--allow-non-pi", action="store_true",
                         help="Dry run on a non-Pi machine; output goes to results/pi_dryrun/.")
     parser.add_argument("--results-dir", default=None)
+    parser.add_argument("--device-label", default=None,
+                        help="Override the CSV device label (used by the simulated-Pi wrapper).")
     args = parser.parse_args()
 
     console = Console()
@@ -214,7 +220,7 @@ def main() -> int:
         cfg["trials"] = args.trials
     default_dir = "pi" if profile.is_raspberry_pi else "pi_dryrun"
     results_dir = Path(args.results_dir) if args.results_dir else PROJECT_ROOT / "benchmarks" / "results" / default_dir
-    runner = BenchmarkRunner(results_dir=results_dir, console=console, device_label=profile.as_label())
+    runner = BenchmarkRunner(results_dir=results_dir, console=console, device_label=args.device_label or profile.as_label())
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     tag = f"{args.label}_" if args.label else ""
@@ -264,6 +270,7 @@ def main() -> int:
         "config": {k: list(v) if isinstance(v, tuple) else v for k, v in cfg.items()},
         "readings": args.readings,
         "device": profile.as_dict(),
+        "device_label": args.device_label or profile.as_label(),
         "python_implementation": platform.python_implementation(),
         "stages": stages,
         "records_exported": total_records,

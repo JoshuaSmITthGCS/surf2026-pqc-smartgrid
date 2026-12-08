@@ -1,5 +1,6 @@
 """Edge-device (Raspberry Pi) profiling helpers for SURF 2026."""
 
+from src.edge import budget  # noqa: F401
 from src.edge.pi_profile import (
     EdgeProfile,
     collect_edge_profile,

@@ -14,6 +14,18 @@ DEFAULT_BFV_POLY_DEGREES = (4096, 8192, 16384)
 # 1146881 = 35 * 32768 + 1, so it supports all default BFV degrees.
 DEFAULT_BFV_PLAIN_MODULUS = 1146881
 DEFAULT_BFV_SAMPLE_VALUES = (12, 15, 16, 19, 18, 17, 14, 13)
+# Prime, 1 mod 32768 (so batching works for every default degree), ~2**28.
+# The default modulus above wraps for totals >= 1,146,881 (for example the
+# 50-customer SGCC total of 1,153,960 Wh). Use this for large aggregates; it
+# leaves enough noise budget for additions at n >= 8192, but multiplication
+# depth is reduced, so benchmarks keep the default.
+LARGE_BFV_PLAIN_MODULUS = 268664833
+
+
+def sum_wraps(readings: Iterable[int], plain_modulus: int = DEFAULT_BFV_PLAIN_MODULUS) -> bool:
+    """True if the exact total would not fit below the BFV plaintext modulus."""
+
+    return sum(int(v) for v in readings) >= plain_modulus
 
 
 def create_bfv_context(
@@ -77,8 +89,11 @@ def encrypted_sum_demo(
 
     return {
         "poly_modulus_degree": poly_modulus_degree,
+        "plain_modulus": plain_modulus,
         "encrypted_total": accumulator,
         "decrypted_total": decrypt_integers(accumulator)[0],
+        "expected_total": sum(reading_list),
+        "wrapped": sum_wraps(reading_list, plain_modulus),
         "sample_count": len(reading_list),
     }
 
@@ -131,6 +146,8 @@ def benchmark_bfv_schemes(
 __all__ = [
     "DEFAULT_BFV_POLY_DEGREES",
     "DEFAULT_BFV_PLAIN_MODULUS",
+    "LARGE_BFV_PLAIN_MODULUS",
+    "sum_wraps",
     "benchmark_bfv_schemes",
     "create_bfv_context",
     "decrypt_integers",
